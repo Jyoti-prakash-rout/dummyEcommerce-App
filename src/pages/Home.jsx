@@ -5,7 +5,7 @@ import ProductContext from "../context/productcontext";
 const Home = () => {
   const [spinnerLoad, setSpinnerLoad] = useState(true);
 
-  const { products, setProducts } = useContext(ProductContext);
+  const { products, setProducts, addToCart } = useContext(ProductContext);
 
   useEffect(() => {
     fetchProducts();
@@ -45,8 +45,10 @@ const Home = () => {
                 <div className="flex justify-between items-center mt-4">
                   <span className="font-bold">price: ${product.price} </span>
 
-                  <button className="bg-blue-500 text-white px-4  py-2 rounded-md font-bold cursor-pointer">
-                    Buy
+                  <button
+                    onClick={() => addToCart(product)}
+                    className="bg-blue-500 text-white px-4  py-2 rounded-md font-bold cursor-pointer active:bg-blue-400">
+                    Add to Cart
                   </button>
                 </div>
               </div>

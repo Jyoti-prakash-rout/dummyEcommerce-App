@@ -7,7 +7,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
 
-  const { setProducts } = useContext(ProductContext);
+  const { setProducts, cart } = useContext(ProductContext);
 
   const searchProduct = async () => {
     const response = await fetch(
@@ -20,8 +20,10 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="relative flex justify-evenly items-center font-mono shadow-md py-3 mb-5">
-        <h3 className="font-extrabold text-3xl font-mono">Nothing</h3>
+      <nav className="sticky top-0 z-50 bg-white flex justify-evenly items-center font-mono shadow-md py-3 mb-5">
+        <Link to="/" className="font-extrabold text-3xl font-mono">
+          Nothing
+        </Link>
         <div className="hidden md:flex">
           <input
             onChange={(e) => setSearch(e.target.value)}
@@ -40,8 +42,17 @@ const Navbar = () => {
           <Link to="/" className="cursor-pointer hover:text-blue-500">
             <House />
           </Link>
-          <Link to="/cart" className="cursor-pointer hover:text-blue-500">
-            <ShoppingCart />
+          <Link
+            to="/cart"
+            className="cursor-pointer hover:text-blue-500 relative">
+            <ShoppingCart className="w-6 h-6" />
+            {!cart ? (
+              ""
+            ) : (
+              <span className="absolute -top-1 -right-1 text-center text-sm font-bold px-2 py-0.5">
+                {cart.length}
+              </span>
+            )}
           </Link>
         </ul>
 

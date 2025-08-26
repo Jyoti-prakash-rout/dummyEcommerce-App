@@ -8,11 +8,21 @@ import Home from "./pages/Home";
 
 function App() {
   const [products, setProducts] = useState([]);
-  console.log(products);
+  const [cart, setCart] = useState([]);
+
+  const addToCart = (product) => {
+    setCart((cart) => [...cart, product]);
+  };
+
+  const removeCart = (product) => {
+    const removeItem = cart.filter((item) => item.id !== product.id);
+    setCart(removeItem);
+  };
 
   return (
     <>
-      <ProductContext.Provider value={{ products, setProducts }}>
+      <ProductContext.Provider
+        value={{ products, setProducts, cart, setCart, addToCart, removeCart }}>
         <BrowserRouter>
           <Navbar />
           <Routes>
