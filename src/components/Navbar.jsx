@@ -1,10 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Menu, X, ShoppingCart, House } from "lucide-react";
 import { Link } from "react-router-dom";
+import ProductContext from "../context/productcontext";
 
-const Navbar = ({ setProducts }) => {
+const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
+
+  const { setProducts } = useContext(ProductContext);
 
   const searchProduct = async () => {
     const response = await fetch(

@@ -1,8 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { PacmanLoader } from "react-spinners";
+import ProductContext from "../context/productcontext";
 
-const Home = ({ products, setProducts }) => {
+const Home = () => {
   const [spinnerLoad, setSpinnerLoad] = useState(true);
+
+  const { products, setProducts } = useContext(ProductContext);
 
   useEffect(() => {
     fetchProducts();
