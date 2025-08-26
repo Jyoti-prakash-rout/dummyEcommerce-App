@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Menu, X, ShoppingCart } from "lucide-react";
+import { Menu, X, ShoppingCart, House } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Navbar = ({ setProducts }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,8 +14,6 @@ const Navbar = ({ setProducts }) => {
     setProducts(data.products);
     setSearch("");
   };
-
-  console.log(search);
 
   return (
     <>
@@ -35,10 +34,12 @@ const Navbar = ({ setProducts }) => {
           </button>
         </div>
         <ul className="md:flex gap-5 text-xl font-bold hidden">
-          <li className="cursor-pointer hover:text-blue-500">Home</li>
-          <li className="cursor-pointer hover:text-blue-500">
-            <ShoppingCart className="hover:text-blue-500" />
-          </li>
+          <Link to="/" className="cursor-pointer hover:text-blue-500">
+            <House />
+          </Link>
+          <Link to="/cart" className="cursor-pointer hover:text-blue-500">
+            <ShoppingCart />
+          </Link>
         </ul>
 
         {/* Mobile Menu Button */}
@@ -57,10 +58,12 @@ const Navbar = ({ setProducts }) => {
                 : "opacity-0 -translate-y-5 pointer-events-none"
             } `}>
             <ul className="flex flex-col gap-3 text-lg font-bold">
-              <li className="cursor-pointer hover:text-blue-500">Home</li>
-              <li className="cursor-pointer hover:text-blue-500">
+              <Link to="/" className="cursor-pointer hover:text-blue-500">
+                <House />
+              </Link>
+              <Link to="/cart" className="cursor-pointer hover:text-blue-500">
                 <ShoppingCart />
-              </li>
+              </Link>
             </ul>
           </div>
         )}

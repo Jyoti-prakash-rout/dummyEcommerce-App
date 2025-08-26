@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
+import { PacmanLoader } from "react-spinners";
 
 const Home = ({ products, setProducts }) => {
+  const [spinnerLoad, setSpinnerLoad] = useState(true);
+
   useEffect(() => {
     fetchProducts();
   }, []);
@@ -9,7 +12,16 @@ const Home = ({ products, setProducts }) => {
     const response = await fetch("https://dummyjson.com/products");
     const data = await response.json();
     setProducts(data.products);
+    setSpinnerLoad(false);
   };
+
+  if (spinnerLoad) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <PacmanLoader color="#1f4cd1" />
+      </div>
+    );
+  }
 
   return (
     <>
